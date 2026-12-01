@@ -48,7 +48,7 @@ export const FUN_CONFESSIONS = [
     id: 'looking',
     tag: 'Confession #2',
     front: 'When I say I don’t want to see you… 🙈',
-    back: 'Sometimes I genuinely feel like I don’t even want to see your face — and then a little while later, I’m right back to looking for you anyway. Zero self-control, apparently. 🤦‍♀️'
+    back: 'Sometimes I genuinely feel like I don’t even want to see you— and then a little while later, I’m right back to looking for you anyway. Zero self-control, apparently. 🤦‍♀️'
   },
   {
     id: 'annoying',

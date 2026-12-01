@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import FireworksCanvas from './components/FireworksCanvas';
 import PasscodeGate from './components/PasscodeGate';
+import CelebrationBackdrop from './components/CelebrationBackdrop';
 import {
   RECIPIENT,
   QUALITIES,
@@ -50,6 +51,11 @@ export default function App() {
     const clamped = Math.max(0, Math.min(TOTAL_STAGES - 1, nextStage));
     setStage(clamped);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (clamped === TOTAL_STAGES - 1) {
+      setTimeout(() => fxRef.current?.celebrate(), 220);
+    } else if (fxRef.current) {
+      fxRef.current.burst(window.innerWidth * 0.5, window.innerHeight * 0.28, 30, 4.6);
+    }
   };
 
   useEffect(() => {
@@ -159,6 +165,7 @@ export default function App() {
   return (
     <>
       <div className="sky-backdrop" aria-hidden="true" />
+      <CelebrationBackdrop />
       <FireworksCanvas ref={fxRef} />
 
       <header className="topbar">
@@ -465,6 +472,20 @@ export default function App() {
                 <span className="gold-name">{RECIPIENT.displayName}</span>
               </h1>
 
+              <div className="moon-frame-wrap">
+                <div className="moon-glow-ring" aria-hidden="true" />
+                <img
+                  src="./our-moon.jpeg"
+                  alt="Our Moon"
+                  className="moon-photo"
+                  loading="eager"
+                />
+                <span className="moon-sparkle ms-1" aria-hidden="true">✦</span>
+                <span className="moon-sparkle ms-2" aria-hidden="true">✧</span>
+                <span className="moon-sparkle ms-3" aria-hidden="true">✦</span>
+                <p className="moon-caption">Under the same moon ✨</p>
+              </div>
+
               <div className="divider" />
 
               <div className="dua-box">
@@ -493,7 +514,7 @@ export default function App() {
                   playChime([72, 76, 79, 84]);
                 }}
               >
-                More Fireworks 🎆
+                Birthday Glow 🎆
               </button>
               <button type="button" className="btn btn-ghost" onClick={handleReplay}>
                 Replay
